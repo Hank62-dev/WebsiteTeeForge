@@ -6,6 +6,9 @@ export const BRAND = {
   name: 'TeeForge',
   tagline: '3D AR Virtual Try-On',
   snapshotBadge: 'TeeForge · Virtual Fitting Room',
+  /** Transparent mark; regenerate with `pnpm brand:build` (scripts/build-brand-assets.ts). */
+  logo: '/brand/logo-128.png',
+  logoLarge: '/brand/logo-512.png',
 } as const
 
 export const COMMERCE = {

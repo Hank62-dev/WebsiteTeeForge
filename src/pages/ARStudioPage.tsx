@@ -173,8 +173,8 @@ export function ARStudioPage() {
       <div className="absolute inset-x-0 top-0 z-20">
         <EnvBanner />
         <div className="flex items-center justify-between gap-2 p-3">
-          <div className={cn('flex items-center gap-1 rounded-full p-1', HUD)}>
-            <Button asChild variant="ghost" size="sm" className="rounded-full">
+          <div className={cn('flex items-center gap-1 p-1', HUD)}>
+            <Button asChild variant="ghost" size="sm" className="">
               <Link to={ROUTES.catalog}>
                 <ArrowLeft /> Shop
               </Link>
@@ -188,7 +188,7 @@ export function ARStudioPage() {
             {aiItem && cameraOn && <AiBadge status={ai.status} seconds={ai.seconds} />}
           </div>
 
-          <div className={cn('flex items-center gap-1 rounded-full p-1', HUD)}>
+          <div className={cn('flex items-center gap-1 p-1', HUD)}>
             <div className="flex items-center gap-2 px-2">
               <Switch id="gesture-mode" checked={gestureMode} onCheckedChange={setGestureMode} disabled={!cameraOn} />
               <Label htmlFor="gesture-mode" className="hidden cursor-pointer sm:flex">
@@ -261,7 +261,7 @@ export function ARStudioPage() {
       {/* Right sidebar (below the top HUD) */}
       <div className="absolute top-16 right-3 bottom-3 z-20 flex w-64 sm:w-80">
         {productsLoading ? (
-          <div className={cn('flex h-fit w-full items-center gap-2 rounded-2xl px-4 py-3 text-sm', HUD)}>
+          <div className={cn('flex h-fit w-full items-center gap-2 px-4 py-3 text-sm', HUD)}>
             <Loader2 className="size-4 animate-spin" /> Loading catalog…
           </div>
         ) : (

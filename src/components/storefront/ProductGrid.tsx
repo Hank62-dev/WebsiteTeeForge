@@ -1,5 +1,3 @@
-import { AlertCircle, PackageSearch } from 'lucide-react'
-import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Product } from '@/schemas/product.schema'
 import { ProductCard } from './ProductCard'
@@ -12,26 +10,21 @@ interface ProductGridProps {
   emptyMessage?: string
 }
 
+const GRID = 'grid grid-cols-2 gap-x-3 gap-y-12 sm:gap-x-5 lg:grid-cols-4'
+
 export function ProductGrid({ products, isLoading, error, skeletonCount = 8, emptyMessage }: ProductGridProps) {
   if (error) {
-    return (
-      <Card className="border-destructive/50">
-        <CardContent className="flex items-center gap-3 text-destructive">
-          <AlertCircle className="size-5 shrink-0" />
-          <p>Couldn&apos;t load products: {error.message}</p>
-        </CardContent>
-      </Card>
-    )
+    return <p className="eyebrow py-24 text-center text-destructive">Couldn&apos;t load products — {error.message}</p>
   }
 
   if (isLoading || !products) {
     return (
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={GRID}>
         {Array.from({ length: skeletonCount }, (_, i) => (
           <div key={i} className="space-y-3">
-            <Skeleton className="aspect-[4/5] w-full rounded-xl" />
-            <Skeleton className="h-5 w-3/4" />
-            <Skeleton className="h-4 w-1/3" />
+            <Skeleton className="aspect-[4/5] w-full" />
+            <Skeleton className="h-3 w-2/3" />
+            <Skeleton className="h-3 w-1/4" />
           </div>
         ))}
       </div>
@@ -39,16 +32,11 @@ export function ProductGrid({ products, isLoading, error, skeletonCount = 8, emp
   }
 
   if (products.length === 0) {
-    return (
-      <div className="flex flex-col items-center gap-3 py-20 text-muted-foreground">
-        <PackageSearch className="size-10" />
-        <p>{emptyMessage ?? 'No products found.'}</p>
-      </div>
-    )
+    return <p className="eyebrow py-24 text-center text-muted-foreground">{emptyMessage ?? 'No products found.'}</p>
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className={GRID}>
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

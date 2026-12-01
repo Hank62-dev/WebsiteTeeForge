@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter-tight";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -43,41 +44,45 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+    --color-copper: var(--brand-copper);
+    --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-    --radius: 0.625rem;
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    /* Editorial, gallery-like palette taken from the TeeForge mark: cream paper, ink, copper. */
+    --radius: 0rem;
+    --background: #f6f4ef;
+    --foreground: #141311;
+    --card: #f6f4ef;
+    --card-foreground: #141311;
+    --popover: #fbfaf7;
+    --popover-foreground: #141311;
+    --primary: #141311;
+    --primary-foreground: #f6f4ef;
+    --secondary: #ebe8e1;
+    --secondary-foreground: #141311;
+    --muted: #ebe8e1;
+    --muted-foreground: #6f6a61;
+    --accent: #ebe8e1;
+    --accent-foreground: #141311;
+    --brand-copper: #b0743e;
+    --destructive: #b3261e;
+    --border: #d9d5cc;
+    --input: #cfcac0;
+    --ring: #8a857b;
+    --chart-1: #b0743e;
+    --chart-2: #6f6a61;
+    --chart-3: #3d3a35;
+    --chart-4: #a39e94;
+    --chart-5: #141311;
+    --sidebar: #fbfaf7;
+    --sidebar-foreground: #141311;
+    --sidebar-primary: #141311;
+    --sidebar-primary-foreground: #f6f4ef;
+    --sidebar-accent: #ebe8e1;
+    --sidebar-accent-foreground: #141311;
+    --sidebar-border: #d9d5cc;
+    --sidebar-ring: #8a857b;
 }
 
 .dark {
@@ -119,6 +124,17 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
     }
+}
+
+@layer utilities {
+  /* Small uppercase label used across the editorial UI. */
+  .eyebrow {
+    @apply text-[11px] font-medium tracking-[0.18em] uppercase;
+  }
+  .hairline {
+    @apply border-border border-b;
+  }
 }

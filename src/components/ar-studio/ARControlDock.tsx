@@ -32,7 +32,7 @@ export function ARControlDock({ slots, productsBySlot, onAddToCart, className }:
   return (
     <aside
       className={cn(
-        'flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-background/70 shadow-2xl backdrop-blur-md',
+        'flex flex-col overflow-hidden border border-border/50 bg-background/70 shadow-2xl backdrop-blur-md',
         className,
       )}
     >
