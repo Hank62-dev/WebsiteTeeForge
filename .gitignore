@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Supabase CLI
+supabase/.temp
+supabase/.branches
+
+# Windows
+desktop.ini
