@@ -29,3 +29,6 @@ supabase/.branches
 
 # Windows
 desktop.ini
+
+# Vite cache
+.vite
